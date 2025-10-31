@@ -1,2 +1,3 @@
 export * from './global-prefix.setup';
 export * from './core.setup';
+export * from './enable-cors.setup';
