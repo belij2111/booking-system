@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { configValidationUtility } from './config-validation.utility';
-import { IsEnum, IsNumber, IsString } from 'class-validator';
+import { IsBoolean, IsEnum, IsNumber, IsString } from 'class-validator';
 import { Environments } from '../enums';
 
 @Injectable()
@@ -21,10 +21,19 @@ export class CoreConfig {
   })
   GLOBAL_PREFIX: string;
 
+  @IsBoolean({
+    message:
+      'Set Env variable IS_SWAGGER_ENABLED to enable/disable, available values: true, false, 1, 0, dangerous for security!',
+  })
+  IS_SWAGGER_ENABLED: boolean;
+
   constructor(private configService: ConfigService) {
     this.ENV = this.configService.getOrThrow('NODE_ENV');
     this.PORT = Number(this.configService.getOrThrow('PORT'));
     this.GLOBAL_PREFIX = this.configService.getOrThrow('GLOBAL_PREFIX');
+    this.IS_SWAGGER_ENABLED = configValidationUtility.convertToBoolean(
+      this.configService.getOrThrow('IS_SWAGGER_ENABLED'),
+    );
 
     configValidationUtility.validateConfig(this);
   }
