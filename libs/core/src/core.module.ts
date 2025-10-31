@@ -1,8 +1,12 @@
 import { Module } from '@nestjs/common';
-import { CoreService } from './core.service';
+import { ConfigModule } from '@nestjs/config';
+import { CoreConfig, envFilePaths } from './config';
 
 @Module({
-  providers: [CoreService],
-  exports: [CoreService],
+  imports: [
+    ConfigModule.forRoot({ envFilePath: envFilePaths, isGlobal: true }),
+  ],
+  providers: [CoreConfig],
+  exports: [CoreConfig],
 })
 export class CoreModule {}
