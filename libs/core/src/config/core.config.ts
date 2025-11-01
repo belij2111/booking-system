@@ -27,12 +27,30 @@ export class CoreConfig {
   })
   IS_SWAGGER_ENABLED: boolean;
 
+  @IsBoolean({
+    message:
+      'Set Env variable IS_DB_SYNCHRONIZE to enable/disable, available values: true, false, 1, 0, dangerous for security!',
+  })
+  IS_DB_SYNCHRONIZE: boolean;
+
+  @IsBoolean({
+    message:
+      'Set Env variable IS_DB_SYNCHRONIZE to enable/disable, available values: true, false, 1, 0, dangerous for security!',
+  })
+  IS_DB_LOGGING: boolean;
+
   constructor(private configService: ConfigService) {
     this.ENV = this.configService.getOrThrow('NODE_ENV');
     this.PORT = Number(this.configService.getOrThrow('PORT'));
     this.GLOBAL_PREFIX = this.configService.getOrThrow('GLOBAL_PREFIX');
     this.IS_SWAGGER_ENABLED = configValidationUtility.convertToBoolean(
       this.configService.getOrThrow('IS_SWAGGER_ENABLED'),
+    );
+    this.IS_DB_SYNCHRONIZE = configValidationUtility.convertToBoolean(
+      this.configService.getOrThrow('IS_DB_SYNCHRONIZE'),
+    );
+    this.IS_DB_LOGGING = configValidationUtility.convertToBoolean(
+      this.configService.getOrThrow('IS_DB_LOGGING'),
     );
 
     configValidationUtility.validateConfig(this);
