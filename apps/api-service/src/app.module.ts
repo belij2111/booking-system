@@ -9,8 +9,9 @@ import { CreateRestaurantUseCase } from './features/restaurants/application/use-
 import { GetRestaurantByIdQueryHandler } from './features/restaurants/application/queries/get-event-by-id.query';
 import { RestaurantsRepository } from './features/restaurants/infrastructure/restaurants.repository';
 import { RestaurantsQueryRepository } from './features/restaurants/infrastructure/restaurants.query-repository';
+import { BookingsController } from './features/bookings/api/bookings.controller';
 
-const controllers = [RestaurantsController];
+const controllers = [RestaurantsController, BookingsController];
 const useCases = [CreateRestaurantUseCase];
 const queries = [GetRestaurantByIdQueryHandler];
 const repositories = [RestaurantsRepository, RestaurantsQueryRepository];
