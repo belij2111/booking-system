@@ -4,6 +4,7 @@ import { TypeOrmModule, TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { dbOptions } from './core/db/db-options';
 import { RestaurantsController } from './features/restaurants/api/restaurants.controller';
 import { RestaurantsService } from './features/restaurants/application/restaurants.service';
+import { Restaurant } from './features/restaurants/domain/restaurant.entity';
 
 const controllers = [RestaurantsController];
 const useCases = [];
@@ -21,6 +22,7 @@ const repositories = [];
         };
       },
     }),
+    TypeOrmModule.forFeature([Restaurant]),
   ],
   controllers: [...controllers],
   providers: [...useCases, ...queries, ...repositories, RestaurantsService],
