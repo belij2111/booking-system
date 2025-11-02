@@ -10,6 +10,7 @@ import { GetRestaurantByIdQueryHandler } from './features/restaurants/applicatio
 import { RestaurantsRepository } from './features/restaurants/infrastructure/restaurants.repository';
 import { RestaurantsQueryRepository } from './features/restaurants/infrastructure/restaurants.query-repository';
 import { BookingsController } from './features/bookings/api/bookings.controller';
+import { Booking } from './features/bookings/domain/booking.entity';
 
 const controllers = [RestaurantsController, BookingsController];
 const useCases = [CreateRestaurantUseCase];
@@ -27,7 +28,7 @@ const repositories = [RestaurantsRepository, RestaurantsQueryRepository];
         };
       },
     }),
-    TypeOrmModule.forFeature([Restaurant]),
+    TypeOrmModule.forFeature([Restaurant, Booking]),
     CqrsModule,
   ],
   controllers: [...controllers],
