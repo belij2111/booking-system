@@ -3,13 +3,17 @@ import { CoreModule } from '@app/core';
 import { TypeOrmModule, TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { dbOptions } from './core/db/db-options';
 import { RestaurantsController } from './features/restaurants/api/restaurants.controller';
-import { RestaurantsService } from './features/restaurants/application/restaurants.service';
 import { Restaurant } from './features/restaurants/domain/restaurant.entity';
+import { CqrsModule } from '@nestjs/cqrs';
+import { CreateRestaurantUseCase } from './features/restaurants/application/use-cases/create-restaurant.use-case';
+import { GetRestaurantByIdQueryHandler } from './features/restaurants/application/queries/get-event-by-id.query';
+import { RestaurantsRepository } from './features/restaurants/infrastructure/restaurants.repository';
+import { RestaurantsQueryRepository } from './features/restaurants/infrastructure/restaurants.query-repository';
 
 const controllers = [RestaurantsController];
-const useCases = [];
-const queries = [];
-const repositories = [];
+const useCases = [CreateRestaurantUseCase];
+const queries = [GetRestaurantByIdQueryHandler];
+const repositories = [RestaurantsRepository, RestaurantsQueryRepository];
 
 @Module({
   imports: [
@@ -23,8 +27,9 @@ const repositories = [];
       },
     }),
     TypeOrmModule.forFeature([Restaurant]),
+    CqrsModule,
   ],
   controllers: [...controllers],
-  providers: [...useCases, ...queries, ...repositories, RestaurantsService],
+  providers: [...useCases, ...queries, ...repositories],
 })
 export class AppModule {}
