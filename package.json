@@ -7,17 +7,31 @@
   "license": "UNLICENSED",
   "scripts": {
     "build": "nest build",
+    "build:api-service": "nest build api-service",
+    "build:booking-service": "nest build booking-service",
     "format": "prettier --write \"apps/**/*.ts\" \"libs/**/*.ts\"",
     "start": "nest start",
-    "start:dev": "nest start --watch",
-    "start:debug": "nest start --debug --watch",
-    "start:prod": "node dist/apps/booking-system/main",
+    "start:dev:api-service": "cross-env NODE_ENV=development nest start api-service --watch",
+    "start:dev:booking-service": "cross-env NODE_ENV=development nest start booking-service --watch",
+    "start:debug:api-service": "cross-env NODE_ENV=development nest start api-service --debug --watch",
+    "start:debug:booking-service": "cross-env NODE_ENV=development nest start booking-service --debug --watch",
+    "start:prod:api-service": "cross-env NODE_ENV=production node dist/apps/api-service/main",
+    "start:prod:booking-service": "cross-env NODE_ENV=production node dist/apps/booking-service/main",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config apps/api-service/test/jest-e2e.json"
+    "test:e2e": "jest --config apps/api-service/test/jest-e2e.json",
+    "migration:api-service:dev:generate": "cross-env NODE_ENV=development ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:generate -d apps/api-service/src/migrations.config.ts",
+    "migration:api-service:dev:run": "cross-env NODE_ENV=development ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:run -d apps/api-service/src/migrations.config.ts",
+    "migration:api-service:dev:revert": "cross-env NODE_ENV=development ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:revert -d apps/api-service/src/migrations.config.ts",
+    "migration:booking-service:dev:generate": "cross-env NODE_ENV=development ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:generate -d apps/booking-service/src/migrations.config.ts",
+    "migration:booking-service:dev:run": "cross-env NODE_ENV=development ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:run -d apps/booking-service/src/migrations.config.ts",
+    "migration:booking-service:dev:revert": "cross-env NODE_ENV=development ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:revert -d apps/booking-service/src/migrations.config.ts",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
@@ -37,7 +51,8 @@
     "pg": "^8.16.3",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
-    "typeorm": "^0.3.27"
+    "typeorm": "^0.3.27",
+    "typeorm-naming-strategies": "^4.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",
