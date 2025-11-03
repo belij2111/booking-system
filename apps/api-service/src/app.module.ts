@@ -15,10 +15,14 @@ import { CreateBookingUseCase } from './features/bookings/application/use-cases/
 import { GetBookingByIdQueryHandler } from './features/bookings/application/queries/get-booking-by-id.query';
 import { BookingsRepository } from './features/bookings/infrastructure/bookings.repository';
 import { BookingsQueryRepository } from './features/bookings/infrastructure/bookings.query-repository';
+import { ClientsModule, Transport } from '@nestjs/microservices';
+import { CoreConfig } from '@app/core/config';
+import { BookingStatusUpdateHandler } from './features/bookings/application/handlers/booking-status-update.handler';
 
 const controllers = [RestaurantsController, BookingsController];
 const useCases = [CreateRestaurantUseCase, CreateBookingUseCase];
 const queries = [GetRestaurantByIdQueryHandler, GetBookingByIdQueryHandler];
+const handlers = [BookingStatusUpdateHandler];
 const repositories = [
   RestaurantsRepository,
   RestaurantsQueryRepository,
@@ -39,8 +43,27 @@ const repositories = [
     }),
     TypeOrmModule.forFeature([Restaurant, Booking]),
     CqrsModule,
+    ClientsModule.registerAsync([
+      {
+        imports: [CoreModule],
+        inject: [CoreConfig],
+        name: 'BOOKING_SERVICE_KAFKA',
+        useFactory: (coreConfig: CoreConfig) => ({
+          transport: Transport.KAFKA,
+          options: {
+            client: {
+              brokers: [coreConfig.KAFKA_BROKERS],
+              clientId: 'api-service',
+            },
+            consumer: {
+              groupId: 'api-service-consumer',
+            },
+          },
+        }),
+      },
+    ]),
   ],
   controllers: [...controllers],
-  providers: [...useCases, ...queries, ...repositories],
+  providers: [...useCases, ...queries, ...handlers, ...repositories],
 })
 export class AppModule {}
