@@ -1,7 +1,17 @@
-import { Controller, Post, Body, HttpCode, HttpStatus } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Body,
+  HttpCode,
+  HttpStatus,
+  Get,
+  Param,
+} from '@nestjs/common';
 import {
   ApiBadRequestResponse,
   ApiCreatedResponse,
+  ApiNotFoundResponse,
+  ApiOkResponse,
   ApiTags,
 } from '@nestjs/swagger';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
@@ -32,5 +42,15 @@ export class BookingsController {
     return await this.queryBus.execute(
       new GetBookingByIdQuery(createBookingId),
     );
+  }
+
+  @Get(':bookingId')
+  @HttpCode(HttpStatus.OK)
+  @ApiOkResponse()
+  @ApiNotFoundResponse()
+  async getById(
+    @Param('bookingId') bookingId: number,
+  ): Promise<BookingViewDto> {
+    return await this.queryBus.execute(new GetBookingByIdQuery(bookingId));
   }
 }

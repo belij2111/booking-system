@@ -39,6 +39,9 @@ export class CoreConfig {
   })
   IS_DB_LOGGING: boolean;
 
+  @IsString()
+  KAFKA_BROKERS: string[];
+
   constructor(private configService: ConfigService) {
     this.ENV = this.configService.getOrThrow('NODE_ENV');
     this.PORT = Number(this.configService.getOrThrow('PORT'));
@@ -52,6 +55,7 @@ export class CoreConfig {
     this.IS_DB_LOGGING = configValidationUtility.convertToBoolean(
       this.configService.getOrThrow('IS_DB_LOGGING'),
     );
+    this.KAFKA_BROKERS = this.configService.getOrThrow('KAFKA_BROKERS');
 
     configValidationUtility.validateConfig(this);
   }

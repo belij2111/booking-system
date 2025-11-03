@@ -25,7 +25,13 @@
     "test:e2e": "jest --config apps/api-service/test/jest-e2e.json",
     "migration:api-service:dev:generate": "cross-env NODE_ENV=development ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:generate -d apps/api-service/src/migrations.config.ts",
     "migration:api-service:dev:run": "cross-env NODE_ENV=development ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:run -d apps/api-service/src/migrations.config.ts",
-    "migration:api-service:dev:revert": "cross-env NODE_ENV=development ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:revert -d apps/api-service/src/migrations.config.ts"
+    "migration:api-service:dev:revert": "cross-env NODE_ENV=development ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:revert -d apps/api-service/src/migrations.config.ts",
+    "migration:booking-service:dev:generate": "cross-env NODE_ENV=development ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:generate -d apps/booking-service/src/migrations.config.ts",
+    "migration:booking-service:dev:run": "cross-env NODE_ENV=development ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:run -d apps/booking-service/src/migrations.config.ts",
+    "migration:booking-service:dev:revert": "cross-env NODE_ENV=development ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:revert -d apps/booking-service/src/migrations.config.ts",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
