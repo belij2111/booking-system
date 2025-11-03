@@ -1,1 +1,5 @@
-export class CreateBookingDto {}
+export class CreateBookingDto {
+  restaurantId: number;
+  bookingDateTime: Date;
+  guestsCount: number;
+}

@@ -11,11 +11,20 @@ import { RestaurantsRepository } from './features/restaurants/infrastructure/res
 import { RestaurantsQueryRepository } from './features/restaurants/infrastructure/restaurants.query-repository';
 import { BookingsController } from './features/bookings/api/bookings.controller';
 import { Booking } from './features/bookings/domain/booking.entity';
+import { CreateBookingUseCase } from './features/bookings/application/use-cases/create-booking.use-case';
+import { GetBookingByIdQueryHandler } from './features/bookings/application/queries/get-booking-by-id.query';
+import { BookingsRepository } from './features/bookings/infrastructure/bookings.repository';
+import { BookingsQueryRepository } from './features/bookings/infrastructure/bookings.query-repository';
 
 const controllers = [RestaurantsController, BookingsController];
-const useCases = [CreateRestaurantUseCase];
-const queries = [GetRestaurantByIdQueryHandler];
-const repositories = [RestaurantsRepository, RestaurantsQueryRepository];
+const useCases = [CreateRestaurantUseCase, CreateBookingUseCase];
+const queries = [GetRestaurantByIdQueryHandler, GetBookingByIdQueryHandler];
+const repositories = [
+  RestaurantsRepository,
+  RestaurantsQueryRepository,
+  BookingsRepository,
+  BookingsQueryRepository,
+];
 
 @Module({
   imports: [
